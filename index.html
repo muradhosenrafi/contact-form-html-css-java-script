@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact from</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <form onsubmit="sendEmail(); this.reset(); return false;">
+            <h3>GET IN TOUCH</h3>
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Email id" required>
+            <input type="text" id="phone" placeholder="Phone no." required>
+            <textarea id="massge" rows="4" placeholder="How Can We help you?"></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="https://smtpjs.com/v3/smtp.js">
+    </script>
+    <script>
+        function sendEmail() {
+            Email.send({
+                SecureToken : "C973D7AD-F097-4B95-91F4-40ABC5567812",
+                Username: "moradrafi7@gmail.com",
+                Password: "zxyrafi12345",
+                To: "moradrafi7@gmail.com",
+                From: document.getElementById("email").value,
+                Subject: "This is the subject",
+                Body: "Name: "+ document.getElementById("name").value+
+                "<br> Email: "+ document.getElementById("email").value+
+                "<br>Phone no: "+document.getElementById("phone").value+
+                "<br>Message: "+ document.getElementById("massge").value
+            }).then(
+                message => alert("Message sent successfully")
+            );
+        }
+
+    </script>
+</body>
+
+</html>
